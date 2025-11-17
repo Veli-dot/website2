@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Product - GraveStitch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn0.iconfinder.com/data/icons/halloween-2424/512/18_crow_bird_animal_night_graveyard_halloween_grave-512.png" type="image/x-icon">
+    
+    <style>
+        body.product {
+            background-color: #1a1a1a; 
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 75px;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100; 
+        }
+
+        .navbar .icon .logo a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 30px;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .navbar .menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar .menu ul li a {
+            text-decoration: none;
+            color: #ccc;
+            padding: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .menu ul li a:hover {
+            color: #ff0000;
+        }
+
+        .navbar .search {
+            display: flex;
+        }
+
+        .navbar .search .srch {
+            border: 1px solid #ffffff;
+            background: transparent;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .navbar .search .btn {
+            background-color: #fff8ed;
+            border: none;
+            padding: 5px 10px;
+            color: #1a1a1a;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background-color: #000000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-left: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background-color: #cc0000;
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h2 {
+            color: #000000;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .cart-table th {
+            background-color: #ff0000;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .cart-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .cart-table input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        .remove-btn {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background-color: #cc0000;
+        }
+
+        .cart-summary {
+            text-align: right;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+
+        .cart-summary h3 {
+            color: #000000;
+            font-size: 21px;
+            margin-bottom: 16px;
+        }
+
+        .checkout-btn {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.4 ease;
+        }
+
+        .checkout-btn:hover {
+            background-color: #cc0000;
+            transform: scale(1.00);
+        }
+
+        .product h1 {
+            color: #1b0303fa; 
+            text-align: center;
+            padding-top: 150px; 
+            font-size: 3em;
+            margin-bottom: 50px;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; 
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            perspective: 1000px; 
+        }
+
+        .product-card {
+            background: transparent; 
+            width: 100%; 
+            height: 350px;
+            position: relative;
+            transform-style: preserve-3d; 
+            transition: transform 0.8s; 
+            cursor: pointer;
+            border-radius: 8px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); 
+            z-index: 1; 
+        }
+
+        .product-card:hover {
+            transform: rotateY(180deg);
+            z-index: 10; 
+        }
+
+        .product-card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; 
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #ccc;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7); 
+        }
+
+        .product-front {
+            background: #222; 
+            transform: rotateY(0deg); 
+            border: 1px solid #444;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+            align-items: center;
+        }
+
+        .product-front img {
+            width: 90%;
+            height: 70%; 
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            margin-top: 15px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .product-front h3 {
+            color: #ff0000; 
+            font-size: 1.5em;
+            margin: 0; 
+            text-align: center;
+            white-space: normal; 
+            word-wrap: break-word; 
+            max-width: 90%; 
+        }
+
+        .product-back {
+            background: #333; 
+            transform: rotateY(180deg); 
+            border: 1px solid #555;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+        }
+
+        .product-back .price {
+            font-weight: bold;
+            color: #00ff6a;
+            font-size: 2.2em;
+            display: block;
+            margin-bottom: 25px;
+            margin-top: -20px; 
+        }
+
+        .product-back .buy-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .product-back .buy-btn:hover {
+            background-color: #c0392b;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body class="product">
+
+    <div class="navbar">
+        <div class="icon">
+            <h2 class="logo"><a href="index.html">GraveStitch</a></h2>
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html">SERVICES</a></li>
+                <li><a href="product.html">PRODUCT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+
+        <div class="search">
+            <input class="srch" type="search" placeholder="Type to text">
+            <a href="#"><button class="btn">Search</button></a>
+        </div>
+        <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+    </div>
+
+    <div class="main-content">
+        <h1>Our offerings for every soul</h1>
+        <div class="products-container">
+            
+            <div class="product-card">
+                <div class="product-front product-card-face">
+                    <img src="https://backstageoriginals.com/cdn/shop/products/GDTS35MB.jpg?v=1619107422" alt="Haunted Headstone">
+                    <h3>Green Day</h3>
+                </div>
+                <div class="product-back product-card-face">
+                    <span class="price">₱1000</span>
+                    <button class="buy-btn" data-id="gd-001" data-name="Green Day" data-price="699">Acquire Soul</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-front product-card-face">
+                    <img src="https://rockabilia.com/cdn/shop/products/434520F_1000x.jpg?v=1664379657" alt="Cryptic Candle Set">
+                    <h3>Avenged Sevenfold</h3>
+                </div>
+                <div class="product-back product-card-face">
+                    <span class="price">₱1000</span>
+                    <button class="buy-btn" data-id="av-002" data-name="Avenged Sevenfold" data-price="699">Acquire Soul</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-front product-card-face">
+                    <img src="https://alyandjoshua.com/cdn/shop/files/5a90f8c60c1a5068b6c183d6a8dee2429d346f630e98a387e48ed9e1af258bc1.jpg?v=1739139553&width=1946" alt="Shovel of Final Rest">
+                    <h3>Judas Priest</h3>
+                </div>
+                <div class="product-back product-card-face">
+                    <span class="price">₱1000</span>
+                    <button class="buy-btn" data-id="jp-003" data-name="Judas Priest" data-price="699">Acquire Soul</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-front product-card-face">
+                    <img src="https://cdn.shopify.com/s/files/1/0090/2447/1140/files/457877F_large.jpg?v=1753826831" alt="Ethereal Fog Machine">
+                    <h3>Korn</h3>
+                </div>
+                <div class="product-back product-card-face">
+                    <span class="price">₱1000</span>
+                    <button class="buy-btn" data-id="kn-004" data-name="Korn" data-price="699">Acquire Soul</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-front product-card-face">
+                    <img src="https://cdn.media.amplience.net/i/metallica/RTLT10722_Ride-The-Lightning-T-Shirt_01?$large$" alt="Graveyard Dirt Sampler">
+                    <h3>Metallica</h3>
+                </div>
+                <div class="product-back product-card-face">
+                    <span class="price">₱1000</span>
+                    <button class="buy-btn" data-id="mt-005" data-name="Metallica" data-price="699">Acquire Soul</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-front product-card-face">
+                    <img src="https://cdn11.bigcommerce.com/s-p66uh2e57r/images/stencil/1280x1280/products/25221/35649/acdc_highway_to_hell_band_black_t-shirt__05434.1635950140.jpg?c=1" alt="Pet Raven">
+                    <h3>AC/DC</h3>
+                </div>
+                <div class="product-back product-card-face">
+                    <span class="price">₱1000</span>
+                    <button class="buy-btn" data-id="ac-006" data-name="AC DC" data-price="699">Acquire Soul</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <h3>Total: ₱<span id="total">0.00</span></h3>
+                <button class="checkout-btn" onclick="startCheckout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePayment()">&times;</span>
+            <h2>Select Payment Method</h2>
+            <div style="display:flex;gap:10px;align-items:center;justify-content:center;padding:20px 0;">
+                <label style="display:flex;align-items:center;gap:8px;"><input type="radio" name="paymentMethod" value="cash"> Cash</label>
+                <label style="display:flex;align-items:center;gap:8px;"><input type="radio" name="paymentMethod" value="gcash"> GCash</label>
+            </div>
+            <div id="gcashInfo" style="display:none;text-align:center;margin-top:10px;">
+                <p>For GCash, enter the phone number used for payment (optional):</p>
+                <input id="gcashNumber" type="tel" placeholder="09XXXXXXXXX" style="padding:8px;border:1px solid #ddd;border-radius:4px;">
+            </div>
+            <div style="text-align:center;margin-top:20px;">
+                <button class="checkout-btn" onclick="confirmPayment()">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeConfirmation()">&times;</span>
+            <h2>Order Confirmed</h2>
+            <p id="confirmationText" style="text-align:center;margin:15px 0;font-weight:600;"></p>
+            <div style="text-align:center;margin-top:15px;">
+                <button onclick="copyOrderCode()" class="checkout-btn">Copy Code</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+function initCart() {
+    if (!localStorage.getItem('cart')) localStorage.setItem('cart', JSON.stringify([]));
+    if (!localStorage.getItem('orders')) localStorage.setItem('orders', JSON.stringify([]));
+    updateCartCount();
+}
+
+function getCart(){
+    try { return JSON.parse(localStorage.getItem('cart') || '[]'); }
+    catch (e) { return []; }
+}
+
+function saveCart(c){
+    localStorage.setItem('cart', JSON.stringify(c));
+    updateCartCount();
+}
+
+function addToCart(item){
+    const cart = getCart();
+    const existing = cart.find(i=>i.id===item.id);
+    if(existing) existing.qty += 1;
+    else { item.qty = 1; cart.push(item); }
+    saveCart(cart);
+    alert(item.name + ' added to cart');
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    const count = cart.reduce((sum, it) => sum + it.qty, 0);
+    const el = document.getElementById('cart-count');
+    if (el) el.textContent = count;
+}
+
+function openCart() {
+    const cart = getCart();
+    const cartItemsDiv = document.getElementById('cartItems');
+    if (!cartItemsDiv) return;
+
+    if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p style="text-align:center;padding:20px">Your cart is empty</p>';
+    } else {
+        let html = '<table class="cart-table"><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th>Action</th></tr>';
+        let total = 0;
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.qty;
+            total += itemTotal;
+            html += '<tr>' +
+                    '<td>' + escapeHtml(item.name) + '</td>' +
+                    '<td>₱' + item.price.toFixed(2) + '</td>' +
+                    '<td><input type="number" min="1" value="' + item.qty + '" onchange="updateQuantity(' + idx + ', this.value)"></td>' +
+                    '<td>₱' + itemTotal.toFixed(2) + '</td>' +
+                    '<td><button class="remove-btn" onclick="removeFromCart(' + idx + ')">Remove</button></td>' +
+                    '</tr>';
+        });
+        html += '</table>';
+        cartItemsDiv.innerHTML = html;
+    }
+    updateTotal();
+    document.getElementById('cartModal').style.display = 'block';
+}
+
+function closeCart(){ document.getElementById('cartModal').style.display = 'none'; }
+
+function updateTotal(){
+    const cart = getCart();
+    const total = cart.reduce((s, it)=> s + (it.price * it.qty), 0);
+    const el = document.getElementById('total');
+    if (el) el.textContent = total.toFixed(2);
+}
+
+function updateQuantity(index, newQty){
+    const cart = getCart();
+    const q = parseInt(newQty, 10) || 0;
+    if (q <= 0) cart.splice(index, 1);
+    else cart[index].qty = q;
+    saveCart(cart);
+    openCart();
+}
+
+function removeFromCart(index){
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    openCart();
+}
+
+var paymentMgr = {
+    start: function() {
+        var items = getCart();
+        if (!items || items.length === 0) {
+            alert('Nothing to checkout');
+            return;
+        }
+        var modal = document.getElementById('paymentModal');
+        if (modal) modal.style.display = 'block';
+        var radioList = document.querySelectorAll('input[name="paymentMethod"]');
+        for (var i = 0; i < radioList.length; i++) {
+            radioList[i].onchange = paymentMgr.handleChange;
+        }
+    },
+    handleChange: function(e) {
+        var info = document.getElementById('gcashInfo');
+        if (info) {
+            info.style.display = (e.target.value === 'gcash') ? 'block' : 'none';
+        }
+    },
+    submit: function() {
+        var chosen = document.querySelector('input[name="paymentMethod"]:checked');
+        if (!chosen) {
+            alert('Please select payment');
+            return;
+        }
+        var method = chosen.value;
+        var phone = '';
+        var phoneElem = document.getElementById('gcashNumber');
+        if (phoneElem && method === 'gcash') {
+            phone = phoneElem.value;
+        }
+        
+        var cartItems = getCart();
+        var sum = 0;
+        for (var i = 0; i < cartItems.length; i++) {
+            sum += cartItems[i].price * cartItems[i].qty;
+        }
+        
+        var rec = {
+            code: generateCode(),
+            time: new Date().toISOString(),
+            method: method,
+            number: phone,
+            items: cartItems,
+            total: parseFloat(sum.toFixed(2))
+        };
+        
+        saveOrderRecord(rec);
+        var cartModal = document.getElementById('paymentModal');
+        if (cartModal) cartModal.style.display = 'none';
+        
+        saveCart([]);
+        closeCart();
+        showReceipt(rec);
+    },
+    close: function() {
+        var m = document.getElementById('paymentModal');
+        if (m) m.style.display = 'none';
+    }
+};
+
+function showReceipt(record) {
+    var txtEl = document.getElementById('confirmationText');
+    if (!txtEl) return;
+    var msg = 'Order: ' + escapeHtml(record.code) + '<br>';
+    msg += 'Type: ' + escapeHtml(record.method.toUpperCase()) + '<br>';
+    msg += 'Sum: ₱' + record.total.toFixed(2);
+    txtEl.innerHTML = msg;
+    var m = document.getElementById('confirmationModal');
+    if (m) m.style.display = 'block';
+}
+
+function saveOrderRecord(rec) {
+    try {
+        var exist = localStorage.getItem('receipts');
+        var arr = [];
+        if (exist) arr = JSON.parse(exist);
+        arr.push(rec);
+        localStorage.setItem('receipts', JSON.stringify(arr));
+    } catch (e) {
+    }
+}
+
+function generateCode() {
+    var base = Date.now().toString(36).toUpperCase();
+    var part = '';
+    try {
+        var buf = new Uint8Array(4);
+        crypto.getRandomValues(buf);
+        for (var i = 0; i < buf.length; i++) {
+            var h = buf[i].toString(16);
+            if (h.length < 2) h = '0' + h;
+            part += h;
+        }
+        part = part.substring(0, 6).toUpperCase();
+    } catch (err) {
+        part = Math.floor(Math.random() * 999999).toString(16).toUpperCase();
+    }
+    return 'ORD' + base + part;
+}
+
+function copyCode() {
+    var el = document.getElementById('confirmationText');
+    if (!el) return;
+    var match = el.textContent.match(/[A-Z0-9]+/);
+    if (!match) return;
+    var code = match[0];
+    if (window.navigator.clipboard) {
+        window.navigator.clipboard.writeText(code).then(function() {
+            alert('Copied');
+        });
+    }
+}
+
+function startCheckout() {
+    paymentMgr.start();
+}
+
+function closePayment() {
+    paymentMgr.close();
+}
+
+function confirmPayment() {
+    paymentMgr.submit();
+}
+
+function closeConfirmation() {
+    var m = document.getElementById('confirmationModal');
+    if (m) m.style.display = 'none';
+}
+
+function copyOrderCode() {
+    copyCode();
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+    initCart();
+    var buttons = document.querySelectorAll('.buy-btn');
+    for (var j = 0; j < buttons.length; j++) {
+        buttons[j].onclick = function() {
+            var prod = {
+                id: this.getAttribute('data-id'),
+                name: this.getAttribute('data-name'),
+                price: parseFloat(this.getAttribute('data-price'))
+            };
+            addToCart(prod);
+        };
+    }
+});
+</script>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>GraveStitch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn0.iconfinder.com/data/icons/halloween-2424/512/18_crow_bird_animal_night_graveyard_halloween_grave-512.png" type="image/x-icon">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div class="icon"> 
+                <h2 class="logo"><a href="#home">GraveStitch</a></h2>
+            </div>
+            
+            <div class="menu">
+                <ul>
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="product.html">PRODUCT</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>   
+            <div class="search">
+                <input class="srch" type="search" name="" placeholder="Type to text">
+                <a href="#"><button class="btn">Search</button></a>
+         </div>
+    </div>
+    <div class="content">
+        <h1>Welcome to <br><span>GraveStitch</span> <br>Website</h1>
+        <p class="par">Welcome to GraveStitch, where timeless style meets modern<br> professionalism—elevate your wardrobe with our premium business attire designed<br> for confidence and success.
+        </p>
+        <div class="form">
+            <h2>Login Here</h2>
+            <input type="email" id="email" placeholder="Enter Email Here">
+            <input type="password" id="password" placeholder="Enter Password Here">
+            <button class="btnn" onclick="login()">Login</button>
+
+            <p class="link">Don't have an account<br>
+            <a href="register.html">Sign up</a> here</p>
+            </div>
+        </div>
+    </div>
+<script>
+function login() {
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    
+    if (!email) {
+        alert('Please enter your email!');
+        return;
+    }
+    
+    if (!password) {
+        alert('Please enter your password!');
+        return;
+    }
+    
+    var users = JSON.parse(localStorage.getItem('users') || '[]');
+    
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].email === email && users[i].password === password) {
+            sessionStorage.setItem('currentUser', JSON.stringify(users[i]));
+            alert('Login successful!');
+            window.location.href = 'home.html';
+            return;
+        }
+    }
+
+    alert('Wrong email or password');
+}
+</script>
+</body>
+</html>

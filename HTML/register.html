@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register - GraveStitch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register">
+
+<div class="main">
+    <div class="content">
+        <div class="form register-form">
+
+            <h2>Create an Account</h2>
+
+            <input id="fullName" type="text" placeholder="Full Name">
+            <input id="email" type="email" placeholder="Email">
+            <input id="pwd" type="password" placeholder="Password">
+            <input id="pwd2" type="password" placeholder="Confirm Password">
+
+            <button class="btnn" id="regBtn">Register</button>
+
+            <p class="link">Already have an account?
+                <a href="index.html">Login</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+(function () {
+
+    const btn = document.getElementById("regBtn");
+
+    btn.addEventListener("click", function () {
+
+        const name = (document.getElementById("fullName").value || "").trim();
+        const email = (document.getElementById("email").value || "").trim();
+        const pw = document.getElementById("pwd").value;
+        const pw2 = document.getElementById("pwd2").value;
+
+        if (!name || !email || !pw || !pw2) {
+            alert("Please fill out everything.");
+            return;
+        }
+
+        if (pw.length < 6) {
+            alert("Password must be 6+ characters.");
+            return;
+        }
+
+        if (pw !== pw2) {
+            alert("Passwords do not match.");
+            return;
+        }
+
+        let list;
+
+        try {
+            list = JSON.parse(localStorage.getItem("users"));
+            if (!Array.isArray(list)) list = [];
+        } catch (e) {
+            list = [];
+        }
+
+        const found = list.find(function (u) { return u.email === email; });
+
+        if (found) {
+            alert("Email already exists.");
+            return;
+        }
+
+        list.push({
+            name: name,
+            email: email,
+            password: pw
+        });
+
+        localStorage.setItem("users", JSON.stringify(list));
+
+        alert("Account created!");
+        window.location.href = "index.html";
+    });
+
+})();
+</script>
+
+</body>
+</html>

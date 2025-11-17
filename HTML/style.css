@@ -1,0 +1,374 @@
+* {
+    margin: 0%;
+    padding: 0%;
+}
+
+.main {
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7)50%, rgba(0, 0, 0, 0.7)50%), url(https://images8.alphacoders.com/135/1351638.png);
+    background-size: cover;
+    height: 109vh;
+    background-size: cover;
+}
+
+.navbar {
+    width: 100%;
+    height: 75px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 35px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.menu ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-family: Arial;
+    font-weight: bold;
+    transition: 0.4s ease-in-out;
+}
+
+.menu ul li a:hover {
+    color: #ff0000;
+    border-bottom: 2px solid white;
+    padding-bottom: 3px;
+
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    background: transparent;
+}
+
+.srch {
+    padding: 5px 10px;
+    border-radius: 1px;
+    border: none;
+    outline: none;
+    background: transparent;
+    border-bottom-left-radius:5px;
+    border-top-left-radius: 5px;
+    color: #fff;
+    border: 1px solid #a7a7a7;
+}
+
+.btn {
+    padding: 5px 10px;
+    margin-left: 1px;
+    background: #ececec;
+    border: none;
+    color: #000000;
+    cursor: pointer;
+    
+}
+
+.btn:focus {
+    outline: none;
+}   
+
+.srch:focus {
+    outline: none;
+}
+
+.content {
+    color: #ffffff;
+    width: 1200px;
+    height: auto;
+    margin: auto;
+    position: relative;
+}
+
+
+.content .par{
+    padding-left: 20px;
+    padding-bottom: 25px;
+    font-family: Arial;
+    letter-spacing: 1.2px;
+    line-height: 30px;
+}
+
+.content h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 50px;
+    padding-left: 20px;
+    margin-top: 9%;
+    letter-spacing: 2px;
+}
+
+.cn:hover {
+    color: rgb(247, 246, 246);
+}
+
+.content span {
+    color: rgb(255, 0, 0);
+    font-size: 60px;
+}
+
+.form {
+    width: 250px;
+    height: 380px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7)50%, rgba(0, 0, 0, 0.7)50%);
+    position: absolute;
+    top: -20px;
+    left: 870px;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.form h2 {
+    width: 220px;
+    font-family: sans-serif;
+    text-align: center;
+    color: #000000;
+    font-size: 22px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin: 2px;
+    padding: 8px;
+}
+
+.form input {
+    width: 240px;
+    height: 35px;
+    background: transparent;
+    border-bottom: 1px solid #838383;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    font-family: sans-serif;
+}
+
+.form input:focus {
+    outline: none;
+}
+
+::placeholder {
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}   
+
+input  {
+    text-align: center;
+}
+
+.btnn {
+    width: 160px;
+    height: 40px;
+    background: #ffffff;
+    border: none;
+    margin-top: 10px;
+    margin-left: 40px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btnn:hover {
+    background: #ff0000;
+    color: #ffffff;
+}
+
+.btnn a{
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+}
+
+.form .link {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    padding-top: 20px;
+    text-align: center;
+}
+.logo a {
+    color: #ffffff; 
+    text-decoration: none;
+}
+
+.logo a:hover {
+    color: #ff0000;
+}
+
+.form .link a{
+    text-decoration: none;
+    color: #b600c7;
+}
+
+body.about {
+  background: url('https://wallpapers.com/images/hd/rammstein-band-members-face-paint-cfcg6xunp2w25r8v.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.contact {
+  background: url('https://imagebee.org/vehicles/pantera/pantera-3-2560x1440.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.home {
+  background: url('https://www.hdwallpapers.in/download/slipknot_logo_with_band_in_black_background_hd_music-HD.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.product {
+  background: url('https://images2.alphacoders.com/445/thumb-1920-445240.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.services {
+  background: url('https://wallpaperbat.com/img/125789-learning-photohop-made-this-wallpaper-metallica.png') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.register .content {
+    width: 100% !important;
+    height: 100vh !important;
+    position: relative;
+}
+
+.register-form {
+    height: auto !important;
+    min-height: 580px !important;
+    max-height: none !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    position: absolute !important;
+    overflow: visible !important;
+    padding-bottom: 30px !important;
+    z-index: 10;
+    width: 250px !important;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7)50%, rgba(0, 0, 0, 0.7)50%) !important;
+    border-radius: 10px !important;
+    padding: 25px !important;
+}
+
+.register-form input {
+    width: 240px;
+    height: 35px;
+    background: transparent;
+    border-bottom: 2px solid #ffffff !important;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    display: block;
+    padding: 5px 0;
+}
+
+.register-form input:focus {
+    border-bottom: 2px solid #ffffff !important;
+    outline: none;
+}
+
+@media (max-width: 1200px) {
+    .content {
+        width: 95%;
+        margin: auto;
+    }
+    .form {
+        left: 60%;
+        top: 10%;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    .menu ul {
+        gap: 20px;
+    }
+    .content h1 {
+        font-size: 40px;
+    }
+    .form {
+        left: 55%;
+        top: 10%;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu ul {
+        flex-direction: column;
+        gap: 10px;
+        background: rgba(0,0,0,0.9);
+        position: absolute;
+        top: 75px;
+        right: 0;
+        width: 200px;
+        display: none;
+        padding: 10px;
+        border-radius: 0 0 5px 5px;
+    }
+    .menu ul.show {
+        display: flex;
+    }
+    .content h1 {
+        font-size: 32px;
+    }
+    .form {
+        position: relative;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+    }
+    .products-container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .content h1 {
+        font-size: 26px;
+        padding-left: 10px;
+    }
+    .content .par {
+        padding-left: 10px;
+        font-size: 14px;
+        line-height: 24px;
+    }
+    .search .srch {
+        width: 120px;
+    }
+    .btn, .btnn {
+        width: 100%;
+        margin-left: 0;
+    }
+    .form input {
+        width: 90%;
+        margin: 15px auto;
+    }
+}
+
+
+
